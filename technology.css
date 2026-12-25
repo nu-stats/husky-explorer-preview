@@ -1,0 +1,68 @@
+/* Technology: a national map shaded by one Internet-use measure and year, a ranked list, and one area's years. The shared look is in style.css and compare.css. */
+#controls .row { display: flex; flex-wrap: wrap; gap: 14px 26px; align-items: end; margin: 12px 0 6px; }
+#controls fieldset { border: 0; margin: 0; padding: 0; display: flex; gap: 6px 16px; align-items: center; flex-wrap: wrap; }
+#controls legend { font-size: 0.8rem; color: var(--muted); letter-spacing: 0.04em; padding: 0 0 4px; float: left; margin-right: 12px; }
+#controls fieldset label { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+#controls .year { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px 12px; width: 100%; }
+#controls .year input[type="range"] { grid-column: 1 / -1; width: 100%; min-width: 0; accent-color: var(--accent); }
+#controls output { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 1.1rem; }
+#measure-about { margin: 6px 0 0; }
+/* The figures and the table sit above; the map is the centerpiece under them. */
+.above { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; margin-bottom: 20px; }
+#map-box { margin: 0 0 8px; }
+#tech-map svg { width: 100%; height: 66vh; min-height: 420px; display: block; background: var(--panel); border-radius: 14px; }
+#tech-map .area { stroke: var(--area-edge); stroke-width: 0.5; cursor: pointer; }
+#tech-map .area.none { cursor: default; }
+#tech-map .area.speck { stroke-width: 3.5; stroke-linejoin: round; }
+#tech-map .hot, #tech-map .picked { stroke: var(--text); stroke-width: 2; }
+#tech-map .state-line { fill: none; stroke: var(--text); stroke-width: 0.9; stroke-opacity: 0.45; pointer-events: none; }
+#legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 10px 2px 0; font-size: 0.9rem; color: var(--muted); }
+#legend .key { display: inline-flex; align-items: center; gap: 6px; }
+#legend i { width: 18px; height: 14px; border-radius: 3px; border: 1px solid color-mix(in srgb, var(--text) 35%, transparent); display: inline-block; }
+#readout { background: var(--panel); border-radius: 14px; padding: 12px 16px; min-height: 3.2em; }
+#readout b { font-size: 1.05rem; display: block; }
+#readout span { color: var(--muted); }
+#series { margin-top: 12px; }
+#series h3 { margin: 0 0 4px; font-size: 1.05rem; }
+#series svg { width: 100%; height: auto; display: block; background: var(--panel); border-radius: 12px; }
+#series .grid { stroke: var(--line); stroke-width: 1; }
+#series .tick { font: 500 11px system-ui, sans-serif; fill: var(--muted); }
+#series .line { fill: none; stroke: var(--steel); stroke-width: 2.2; }
+#series .dot { fill: var(--steel); }
+#series .dot.now { fill: var(--card); stroke: var(--steel-deep); stroke-width: 2.4; }
+#list-box { margin-top: 0; }
+#list-box .find { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+#list-box .find input { flex: 1; min-width: 0; }
+#list-scroll { max-height: 300px; overflow: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+#list { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+#list th, #list td { padding: 7px 12px; border-top: 1px solid var(--line); text-align: left; font-weight: 500; }
+#list thead th { position: sticky; top: 0; background: var(--card); border-top: 0; color: var(--muted); font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 700; }
+#list tbody th { font-weight: 600; }
+#list .num { text-align: right; font-variant-numeric: tabular-nums; }
+#list tbody tr { cursor: pointer; }
+#list tbody tr:hover, #list tbody tr.on { background: var(--panel); }
+.buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+@media (max-width: 1000px) { .above { grid-template-columns: 1fr; } }
+
+/* Three ways to show the map: they wrap onto a second line instead of squeezing a label. */
+#level { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; }
+#level legend { flex-basis: 100%; }
+#level label { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+
+/* A hidden control stays hidden whatever its display rule says. */
+#level[hidden], #state-pick[hidden] { display: none !important; }
+#state-pick select { font: inherit; }
+
+/* The whole page width: the controls run across the top as one band, the figures and the table sit under them, and the map spans the page at
+   about two thirds of the window's height. */
+#page { grid-template-columns: minmax(0, 1fr); max-width: none; padding: 16px 28px; }
+#controls .note { max-width: 78ch; }
+#controls .row { align-items: end; }
+#controls .year { width: 300px; }
+#controls label { margin: 0; }
+#series svg { max-height: 220px; }
+#status:empty, #measure-about:empty { display: none; }
+#controls { padding-bottom: 14px; }
+#series .thin { fill: none; stroke: var(--steel); stroke-opacity: 0.16; stroke-width: 1; }
+#series .band { fill: var(--steel); fill-opacity: 0.16; stroke: none; }
+#series button.link { background: none; border: 0; padding: 0 0 6px; color: var(--accent); font: inherit; font-weight: 600; cursor: pointer; text-decoration: underline; min-height: 0; }

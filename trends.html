@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/husky-explorer-preview/icon.svg" type="image/svg+xml">
+<title>Trends 2000–2024 · Husky Explorer</title>
+<link rel="stylesheet" href="/husky-explorer-preview/style.css">
+<link rel="stylesheet" href="/husky-explorer-preview/compare.css">
+<link rel="stylesheet" href="/husky-explorer-preview/trends.css">
+</head>
+<body class="compare">
+<a class="skip" href="#report">Skip to the chart and table</a>
+<header>
+  <a class="brand" href="/husky-explorer-preview/" aria-label="Husky Explorer home">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#c8102e"/><path d="M16 6.5 25.5 12 16 17.5 6.5 12z" fill="#fff"/><path d="m6.5 16.5 9.5 5.5 9.5-5.5" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" opacity=".8"/><path d="m6.5 21 9.5 5.5L25.5 21" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" opacity=".55"/></svg>
+    <b>Husky <span>Explorer</span></b>
+  </a>
+  <span class="here">Trends, 2000 to 2024</span>
+  <button type="button" id="open-pages" class="pages-button" aria-haspopup="dialog">All pages <kbd aria-hidden="true">/</kbd></button>
+</header>
+<main id="page" tabindex="-1">
+  <section id="controls">
+    <h2>Area</h2>
+    <label for="level">Kind of area <select id="level"></select></label>
+    <label for="state">State <select id="state"></select></label>
+    <label for="q" id="q-label">Find by name <input id="q" type="search" autocomplete="off" placeholder="Type part of a name" aria-controls="area"></label>
+    <label for="area" id="area-label">Pick one <select id="area" size="8"></select></label>
+    <h2>Indicator</h2>
+    <label for="indicator">What to show <select id="indicator"></select></label>
+    <p id="status" role="status"></p>
+  </section>
+  <section id="report">
+    <h1 id="title">Trends, 2000 to 2024</h1>
+    <p class="lead-line" id="lead">Change, 2000–2024</p>
+    <div id="adjust-row" hidden>
+      <div class="seg" role="group" aria-label="Which figures to show"><button id="view-pub" type="button" aria-pressed="true">As published</button><button id="adjust" class="harm" type="button" aria-pressed="false">Geographically harmonized</button></div>
+      <p class="hint" id="view-hint"></p>
+    </div>
+    <div id="chart-box">
+      <p id="adjust-banner" hidden><b>Estimates</b> · Geographically harmonized: every year fitted to 2020 boundaries <button id="back-pub" type="button">← Back to as published</button></p>
+      <div id="chart"></div>
+      <p class="note" id="chart-note"></p>
+    </div>
+    <p class="note" id="caution"></p>
+    <table class="census" id="table"></table>
+    <p class="note" id="small-note"></p>
+    <div id="area-notes"></div>
+    <h3>How each year is made</h3>
+    <div id="defs"></div>
+    <div id="notices">
+      <p id="estimate-notice"></p>
+      <p id="credit"></p>
+      <p>Source: U.S. Census Bureau, 2000 and 2010 Censuses (Summary Files 1 and 3), 2020 Census (Demographic and Housing Characteristics), and American Community Survey 5-year estimates (2006–2010, 2016–2020 and 2020–2024), through the Census Bureau Data API; boundary changes from the Census Bureau’s comparability list, relationship files, block relationship files, block assignment files and Gazetteer files. See <a href="/husky-explorer-preview/sources.html">Data sources</a>.</p>
+      <p id="api-notice">This product uses the Census Bureau Data API but is not endorsed or certified by the Census Bureau.</p>
+    </div>
+  </section>
+</main>
+<script type="module" src="/husky-explorer-preview/trends.js"></script>
+<script type="module" src="/husky-explorer-preview/chrome.js"></script>
+</body>
+</html>

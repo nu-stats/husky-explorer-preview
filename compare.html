@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/husky-explorer-preview/icon.svg" type="image/svg+xml">
+<title>Compare locations · Husky Explorer</title>
+<link rel="stylesheet" href="/husky-explorer-preview/style.css">
+<link rel="stylesheet" href="/husky-explorer-preview/compare.css">
+</head>
+<body class="compare">
+<a class="skip" href="#page">Skip to the main content</a>
+<header>
+  <a class="brand" href="/husky-explorer-preview/" aria-label="Husky Explorer home">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#c8102e"/><path d="M16 6.5 25.5 12 16 17.5 6.5 12z" fill="#fff"/><path d="m6.5 16.5 9.5 5.5 9.5-5.5" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" opacity=".8"/><path d="m6.5 21 9.5 5.5L25.5 21" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" opacity=".55"/></svg>
+    <b>Husky <span>Explorer</span></b>
+  </a>
+  <span class="here">Compare locations</span>
+  <button type="button" id="open-pages" class="pages-button" aria-haspopup="dialog">All pages <kbd aria-hidden="true">/</kbd></button>
+</header>
+<main id="page" tabindex="-1">
+  <h1 class="sr-only">Compare locations</h1>
+  <section id="controls">
+    <h2>Locations</h2>
+    <label>State <select id="state"></select></label>
+    <p class="note">Type a county or tract name and pick from the list. Compare up to three, in any state you have built. </p>
+    <label>Location 1 <input id="p0" list="places" autocomplete="off"></label>
+    <label>Location 2 <input id="p1" list="places" autocomplete="off"></label>
+    <label>Location 3 <input id="p2" list="places" autocomplete="off"></label>
+    <datalist id="places"></datalist>
+    <h2>Measures</h2>
+    <p class="note">Tick one, or shift-click to tick or untick everything from the last click.</p>
+    <div id="measures"></div>
+    <p id="status" role="status"></p>
+  </section>
+  <section id="report">
+    <div class="actions">
+      <button id="csv" type="button">Download CSV</button>
+      <button id="xlsx" type="button">Download Excel</button>
+      <button id="sas" type="button">Download SAS program</button>
+      <button id="stata" type="button">Download Stata do-file</button>
+      <button id="spss" type="button">Download SPSS syntax</button>
+      <button id="png" type="button">Download PNG</button>
+      <button id="pdf" type="button">Save as PDF…</button>
+    </div>
+    <h2 id="title">Comparison</h2>
+    <div id="table"></div>
+    <div id="chart"></div>
+    <div id="notices">
+      <p>This product uses the Census Bureau Data API but is not endorsed or certified by the Census Bureau.</p>
+      
+      
+      <p>Change since 2010: U.S. Census Bureau, 2010 and 2020 Censuses. County values compare the two counts directly; tract values are estimates made by carrying 2010 counts onto 2020 tracts through the Census Bureau’s block relationship files (method after Logan, Xu and Stults 2014).</p>
+      
+    </div>
+  </section>
+</main>
+<script type="module" src="/husky-explorer-preview/compare.js"></script>
+<script type="module" src="/husky-explorer-preview/chrome.js"></script>
+</body>
+</html>

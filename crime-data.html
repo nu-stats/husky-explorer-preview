@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/husky-explorer-preview/icon.svg" type="image/svg+xml">
+<title>Crime data · Husky Explorer</title>
+<link rel="stylesheet" href="/husky-explorer-preview/style.css">
+<link rel="stylesheet" href="/husky-explorer-preview/crime-data.css">
+</head>
+<body class="crime">
+<a class="skip" href="#page">Skip to the main content</a>
+<header>
+  <a class="brand" href="/husky-explorer-preview/" aria-label="Husky Explorer home">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#c8102e"/><path d="M16 6.5 25.5 12 16 17.5 6.5 12z" fill="#fff"/><path d="m6.5 16.5 9.5 5.5 9.5-5.5" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" opacity=".8"/><path d="m6.5 21 9.5 5.5L25.5 21" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" opacity=".55"/></svg>
+    <b>Husky <span>Explorer</span></b>
+  </a>
+  <span class="here">Crime data</span>
+  <button type="button" id="open-pages" class="pages-button" aria-haspopup="dialog">All pages <kbd aria-hidden="true">/</kbd></button>
+</header>
+<main id="page" tabindex="-1">
+  <h1>How’s crime trending in <button type="button" id="pick" aria-haspopup="dialog">Pick a place</button>?</h1>
+  <p class="lede" id="lede">Crimes reported to the police, per 100,000 residents, one year at a time back to 1985. This is reported crime, not all crime: the FBI cautions against ranking places by these numbers, and a department that sent little to the FBI shows a low number. <a href="/husky-explorer-preview/sources.html#crime-notes">Read the crime data notes</a> before you use them.</p>
+  <dialog id="picker" aria-labelledby="picker-title">
+    <form method="dialog" id="controls">
+      <h2 id="picker-title">Pick an area</h2>
+      <label>Kind of area
+        <select id="level">
+          <option value="us">Nation</option>
+          <option value="state">States</option>
+          <option value="county">Counties</option>
+          <option value="place" selected>Cities and places</option>
+          <option value="cousub">Towns and townships</option>
+        </select>
+      </label>
+      <label id="state-label">State <select id="state"></select></label>
+      <label id="name-label">Name <input id="name" list="names" autocomplete="off" placeholder="Start typing a name"></label>
+      <datalist id="names"></datalist>
+      <p class="note">Crimes reported to the police, from the FBI’s Uniform Crime Reporting program: added up for the nation, a state or a county, and for a city or town the department that serves it. A number belongs to the agencies that reported, not to a census area.</p>
+      <p id="status" role="status"></p>
+      <button type="submit" id="picker-close">Close</button>
+    </form>
+  </dialog>
+  <section id="report">
+    <div id="empty"><p>Choose a kind of area (the nation, a state, a county, or a city or town), then a state and a name. You get the crimes reported each year back to 1985, with the share of residents the reporting agencies serve, and for a city or town its months of incident reports and its police staffing. Each year says which source it comes from.</p><p><button type="button" id="open-picker" class="primary">Pick an area</button></p></div>
+    <div id="card" hidden>
+      <figure id="trend"><figcaption id="trend-cap">Crimes reported per 100,000 residents, <span id="trend-years"></span>.</figcaption><div id="trend-svg"></div><p id="trend-gaps" class="note" hidden></p></figure>
+      <p id="answer"></p>
+      <div id="facts"></div>
+      <p id="warning" class="warning" hidden></p>
+      <p id="details"></p>
+      <p id="reporting"></p>
+      <section id="compare" hidden>
+        <h2>How it compares, per 100,000 residents in <span id="compare-year"></span></h2>
+        <div id="compare-groups"></div>
+        <p class="note" id="compare-note"></p>
+      </section>
+      <h2>Year by year, crimes per 100,000 residents</h2>
+      <table id="years"><thead></thead><tbody></tbody></table>
+      <button type="button" id="more" class="link"></button>
+      <div id="mark-notes" class="note" hidden></div>
+      <div id="flag-note" class="note" hidden></div>
+      <p class="note" id="year-note"></p>
+      <div id="filled" hidden>
+        <h2>With the state’s own counts filled in</h2>
+        <p class="note">Some agencies sent the FBI nothing for a year (the New York City Police Department and most big California departments in 2021, for example), or only some months. New York and California collect the same counts themselves, so in these years the agencies that sent the FBI less than a full year are filled in from the state’s file. These are crimes the police reported, not estimates, but they come from a second source, so they are kept apart from the table above. Only the years the fill changed are listed.</p>
+        <table id="fill-years"><thead><tr><th scope="col">Year</th><th scope="col" class="n">Residents</th><th scope="col" class="n">Violent crimes</th><th scope="col" class="n">Per 100,000</th><th scope="col" class="n">Property crimes</th><th scope="col" class="n">Per 100,000</th><th scope="col" class="n">Murders</th><th scope="col" class="n">Residents in agencies reporting all 12 months</th><th scope="col">Filled in</th></tr></thead><tbody></tbody></table>
+      </div>
+      <div id="estimates" hidden>
+        <h2>The FBI’s own estimates</h2>
+        <p class="note">The FBI’s estimate of all crime reported to the police, which it makes for agencies that did not report. These are the figures it prints in Crime in the United States. They are estimates, not counts, and are kept apart from the table above.</p>
+        <table id="est-years"><thead><tr><th scope="col">Year</th><th scope="col" class="n">Residents</th><th scope="col" class="n">Violent crimes (estimate)</th><th scope="col" class="n">Per 100,000</th><th scope="col" class="n">Property crimes (estimate)</th><th scope="col" class="n">Per 100,000</th><th scope="col" class="n">Murders (estimate)</th><th scope="col">Note</th></tr></thead><tbody></tbody></table>
+        <p class="note" id="est-note"></p>
+      </div>
+      <p><button id="csv" type="button">Download the numbers (CSV), with the counts</button></p>
+    </div>
+    <p class="note" id="fbi-rule"><b>We follow the FBI’s twelve-month rule.</b> As in the FBI’s city table (Table 8 of <i>Crime in the United States</i>), a city or town shows crime counts only for a year its police department reported all twelve months; other years show a dash. A department that sent the whole year in one return, as Florida’s did from 2017 to 2020, has reported the year. A county, a state and the nation add up what their agencies reported, part years included and not scaled up, so read the full year reported column beside them.</p>
+    <div id="notices"><p>This product uses the Census Bureau Data API but is not endorsed or certified by the Census Bureau.</p><p id="credit"></p></div>
+  </section>
+</main>
+<script type="module" src="/husky-explorer-preview/crime-data.js"></script>
+<script type="module" src="/husky-explorer-preview/chrome.js"></script>
+</body>
+</html>

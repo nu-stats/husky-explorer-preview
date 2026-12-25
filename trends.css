@@ -1,0 +1,39 @@
+/* Trends, 2000 to 2024. The shared look is in style.css and compare.css. */
+.lead-line { margin: 0 0 14px; font-size: 1.15rem; line-height: 1.5; max-width: 70ch; color: var(--muted); }
+#title { margin: 6px 0 6px; font-size: 1.9rem; line-height: 1.2; letter-spacing: -0.01em; }
+#chart svg { width: 100%; max-width: 760px; height: auto; display: block; color: var(--text); }
+#chart .break-label { font-size: 11px; }
+/* The two views: a switch whose active side is bold and raised; the harmonized side fills with its own color. */
+.seg { display: inline-flex; gap: 4px; padding: 4px; border-radius: 14px; background: var(--panel); margin: 2px 0 6px; }
+.seg button { border: 0; background: transparent; border-radius: 10px; padding: 10px 20px; font-weight: 500; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--card); color: var(--text); font-weight: 800; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25); }
+.seg button.harm[aria-pressed="true"] { background: var(--harm); color: var(--card); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3); }
+@media (prefers-reduced-motion: no-preference) { .seg button { transition: background 0.2s, box-shadow 0.2s; } }
+.hint { margin: 0 0 10px; color: var(--muted); }
+.hint b { color: var(--text); }
+/* The harmonized view is estimates: espresso, boxed and labeled, with a way back, so it never reads as the published figures. */
+#chart-box { border: 2px solid transparent; border-radius: 12px; padding: 6px 10px; }
+#chart-box.adjusted { border-color: var(--harm); background: var(--harm-soft); }
+#adjust-banner { margin: 2px 0 6px; color: var(--harm); font-size: 1rem; font-weight: 600; }
+#back-pub { margin-left: 10px; min-height: 40px; padding: 6px 16px; border-radius: 999px; border-color: var(--harm); background: var(--card); color: var(--harm); font-weight: 700; }
+#table td.est { color: var(--harm); font-weight: 600; }
+#chart line.grid { stroke-opacity: 0.3; }
+#area select[size] { width: 100%; }
+#controls select[size] { width: 100%; min-height: 10em; }
+#table { margin: 10px 0 14px; }
+#table caption { text-align: left; font-weight: 600; padding: 4px 8px; font-size: 1.05rem; }
+#table th { font-size: 1rem; color: var(--text); background: var(--panel); }
+#table tr.after-break td { border-top: 2px dashed var(--line); }
+#area-notes ul, #defs ul { margin: 6px 0; padding-left: 20px; font-size: 1rem; line-height: 1.5; }
+#notices p { margin: 8px 0; }
+[hidden] { display: none !important; }
+
+/* Each footnote on its own line. */
+.foot { display: block; margin-top: 6px; }
+/* The line, dots and break marks take the page colors, so they read in light and dark: moss as published, espresso when harmonized. */
+#chart .line { stroke: var(--accent); }
+#chart .pub-dot, #chart .est-dot { fill: var(--accent); }
+#chart-box.adjusted #chart .line { stroke: var(--harm); }
+#chart-box.adjusted #chart .pub-dot, #chart-box.adjusted #chart .est-dot { fill: var(--harm); }
+#chart .break { stroke: var(--harm); }
+#chart .break-label { fill: var(--harm); }

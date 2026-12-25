@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/husky-explorer-preview/icon.svg" type="image/svg+xml">
+<title>Commuting · Husky Explorer</title>
+<link rel="stylesheet" href="/husky-explorer-preview/style.css">
+<link rel="stylesheet" href="/husky-explorer-preview/compare.css">
+<link rel="stylesheet" href="/husky-explorer-preview/commute.css">
+</head>
+<body class="compare">
+<a class="skip" href="#page">Skip to the main content</a>
+<header>
+  <a class="brand" href="/husky-explorer-preview/" aria-label="Husky Explorer home">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#c8102e"/><path d="M16 6.5 25.5 12 16 17.5 6.5 12z" fill="#fff"/><path d="m6.5 16.5 9.5 5.5 9.5-5.5" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" opacity=".8"/><path d="m6.5 21 9.5 5.5L25.5 21" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" opacity=".55"/></svg>
+    <b>Husky <span>Explorer</span></b>
+  </a>
+  <span class="here">Commuting</span>
+  <button type="button" id="open-pages" class="pages-button" aria-haspopup="dialog">All pages <kbd aria-hidden="true">/</kbd></button>
+</header>
+<main id="page" tabindex="-1">
+  <h1 class="sr-only">Commuting</h1>
+  <section id="controls">
+    <h2>Home county</h2>
+    <label>State <select id="state"></select></label>
+    <label>County <select id="county"></select></label>
+    <p class="note">Pick a county to see where the people who live in it go to work. On the map, a darker county employs more of them.</p>
+    <p id="status" role="status"></p>
+  </section>
+  <section id="report">
+    <h2 id="title">Where residents work</h2>
+    <div id="facts"></div>
+    <p id="summary"></p>
+    <div class="two">
+      <div id="flow-map"></div>
+      <div id="destinations"></div>
+    </div>
+    <div id="notices">
+      <p>This product uses Census Bureau data but is not endorsed or certified by the Census Bureau.</p>
+      <p>U.S. Census Bureau, LEHD Origin-Destination Employment Statistics (LODES8), all jobs, 2023, added up from blocks to counties. Jobs covered by state unemployment insurance records and federal jobs; the self-employed are not counted. A job is placed at the home and work addresses on file, which can be an employer’s headquarters rather than where the person works. Only the 25 largest destinations are kept. Alaska, Michigan and Puerto Rico have no 2023 file. Lines join county centers and are not routes. Connecticut’s old counties are named but not drawn: the map uses the planning regions that replaced them.</p>
+    </div>
+  </section>
+</main>
+<script type="module" src="/husky-explorer-preview/commute.js"></script>
+<script type="module" src="/husky-explorer-preview/chrome.js"></script>
+</body>
+</html>

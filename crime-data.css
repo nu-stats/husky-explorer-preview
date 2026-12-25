@@ -1,0 +1,117 @@
+/* Crime data: how crime is trending in one area. A printed-report look: a line chart first, hairline rules instead of boxes, serif type.
+   The shared header, colors and form fields are in style.css; the dark palette comes from its variables, so nothing here names a fixed color
+   except the three data colors below. */
+body.crime {
+  display: block;
+  height: auto;
+  --head: "Palatino Linotype", "Book Antiqua", Palatino, "Times New Roman", serif;
+  --text-font: Georgia, "Times New Roman", serif;
+  --c-total: #4a4a47;
+  --c-violent: #5a4a40;
+  --c-property: #9a6a48;
+  --l-total: var(--accent);
+  --l-violent: var(--harm);
+  --l-property: #a8653a;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body.crime { --c-total: #cfcfc8; --c-violent: #c7b8ab; --c-property: #d9a87c; --l-property: #e0a070; }
+}
+body.crime header { position: sticky; top: 0; }
+main#page { display: block; grid-template-rows: none; min-height: auto; max-width: 900px; margin: 0 auto; padding: 22px 24px 64px; font-family: var(--text-font); }
+#page h1, #page h2, #page h3, #facts b, .vc b { font-family: var(--head); }
+#page h1 { font-size: clamp(1.3rem, 3.6vw, 2.5rem); font-weight: 400; line-height: 1.15; letter-spacing: -0.01em; text-transform: none; color: var(--text); margin: 6px 0 8px; white-space: nowrap; }
+#page h2 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); border-bottom: 1px solid var(--text); padding-bottom: 6px; margin: 34px 0 12px; }
+#pick { font: inherit; font-weight: 700; letter-spacing: inherit; color: var(--accent); background: none; border: 0; border-bottom: 1px solid var(--accent); border-radius: 0; padding: 0 2px; min-height: 0; cursor: pointer; }
+#pick:hover { background: var(--accent-soft); }
+.lede { margin: 0 0 18px; color: var(--muted); font-size: 0.95rem; max-width: 60ch; }
+.note { color: var(--muted); font-size: 0.88rem; max-width: 72ch; }
+sup { font-size: 0.72em; line-height: 0; }
+
+/* The area picker */
+#picker { border: 1px solid var(--text); border-radius: 0; background: var(--card); color: var(--text); padding: 18px 22px; width: min(480px, 92vw); font-family: system-ui, "Segoe UI", sans-serif; }
+#picker::backdrop { background: rgba(0, 0, 0, 0.35); }
+#picker h2 { margin-top: 0; }
+#controls label { display: grid; gap: 4px; margin: 10px 0; }
+#controls input, #controls select { width: 100%; }
+#controls label[hidden] { display: none; }
+#status { color: var(--accent); min-height: 1.4em; }
+
+/* The line chart */
+#trend { margin: 0 0 18px; }
+#trend figcaption { color: var(--muted); font-size: 0.88rem; margin-bottom: 4px; }
+#trend svg { width: 100%; height: auto; display: block; overflow: visible; }
+#trend .grid { stroke: var(--line); }
+#trend .tick { font-size: 11px; fill: var(--muted); font-family: var(--head); }
+#trend .line { fill: none; stroke-width: 2.2; stroke-linejoin: round; }
+#trend .dots { fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 0.1 6; }
+#trend .end { font-size: 13px; font-weight: 700; font-family: var(--head); }
+#trend .s-total { stroke: var(--l-total); }
+#trend .s-violent { stroke: var(--l-violent); }
+#trend .s-property { stroke: var(--l-property); }
+#trend text.s-total { fill: var(--l-total); stroke: none; }
+#trend text.s-violent { fill: var(--l-violent); stroke: none; }
+#trend text.s-property { fill: var(--l-property); stroke: none; }
+#trend-gaps { margin: 4px 0 0; }
+
+/* The answer and the four figures */
+#answer { font-size: 1.18rem; line-height: 1.55; margin: 0 0 20px; max-width: 46em; }
+#facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--text); border-bottom: 1px solid var(--text); margin: 0 0 12px; }
+#facts .fact { padding: 14px 16px; border-left: 1px solid var(--line); }
+#facts .fact:first-child { border-left: 0; padding-left: 0; }
+#facts .fact b { display: block; font-size: 2rem; font-weight: 400; letter-spacing: -0.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+#facts .fact:nth-child(2) b { color: var(--accent); }
+#facts .fact span { display: block; color: var(--muted); font-size: 0.88rem; margin-top: 4px; line-height: 1.35; }
+#facts .contrib { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 0.78rem; line-height: 1.5; color: var(--text); white-space: nowrap; }
+#facts .contrib div { margin-left: 14px; font-size: 0.74rem; }
+#facts .contrib div b { display: inline; font-family: inherit; font-size: inherit; font-weight: 700; letter-spacing: 0; color: var(--text); }
+#details, #reporting { margin: 6px 0; font-size: 0.92rem; color: var(--muted); }
+.pill { display: inline-block; padding: 0 8px; border: 1px solid var(--line); font-size: 0.8rem; font-weight: 700; margin-right: 6px; }
+.pill.ok { color: var(--ok-fg); background: var(--ok-bg); }
+.pill.warn { color: var(--warn-fg); background: var(--warn-bg); }
+.warning { background: var(--warn-bg); color: var(--warn-fg); padding: 8px 14px; margin: 0 0 12px; }
+.warning[hidden] { display: none; }
+
+/* How it compares: vertical bars, one group a kind of crime */
+#compare-groups { display: grid; grid-template-columns: repeat(3, 1fr); }
+#compare-groups .vg { padding: 0 10px; border-left: 1px solid var(--line); }
+#compare-groups .vg:first-child { border-left: 0; padding-left: 0; }
+#compare-groups h3 { text-align: center; font-size: 1rem; margin: 0 0 12px; color: var(--g); }
+.vg.g-total { --g: var(--c-total); }
+.vg.g-violent { --g: var(--c-violent); }
+.vg.g-property { --g: var(--c-property); }
+.vb { display: flex; justify-content: center; align-items: flex-end; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 38px; }
+.vc { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; width: 64px; text-align: center; line-height: 1.2; }
+.vc b { font-size: 0.9rem; margin-bottom: 4px; font-variant-numeric: tabular-nums; }
+.vc i { display: block; width: 36px; border-radius: 4px 4px 0 0; background: color-mix(in srgb, var(--g) 62%, var(--card)); }
+.vc.me i { background: var(--g); }
+.vc.us i { background: color-mix(in srgb, var(--g) 34%, var(--card)); }
+.vc span { display: block; position: relative; top: 34px; margin-top: -30px; height: 30px; width: 64px; font-size: 0.72rem; color: var(--muted); }
+
+/* The table */
+#years, #est-years, #fill-years { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 0.95rem; }
+#years th, #est-years th, #fill-years th { font-size: 0.8rem; font-weight: 700; line-height: 1.25; text-align: right; vertical-align: bottom; padding: 6px 8px; border-bottom: 1px solid var(--text); }
+#years th.grp { text-align: center; border-bottom: 1px solid var(--line); }
+#years td, #est-years td, #fill-years td { padding: 7px 8px; border-top: 1px solid var(--line); text-align: right; }
+#years th:first-child, #years td:first-child, #est-years th:first-child, #est-years td:first-child, #fill-years th:first-child, #fill-years td:first-child { text-align: left; }
+#years td { font-weight: 400; }
+#years td:first-child { font-weight: 700; }
+#years tr.low td { color: var(--muted); font-style: italic; }
+#est-years th.n, #fill-years th.n, #est-years td.n, #fill-years td.n { text-align: right; }
+#est-years td.src, #fill-years td.src, #est-years th:last-child, #fill-years th:last-child { text-align: left; font-size: 0.85rem; color: var(--muted); }
+#more { margin: 8px 0 0; font-family: system-ui, "Segoe UI", sans-serif; }
+#mark-notes p, #flag-note p { margin: 4px 0; }
+#mark-notes { margin-top: 12px; }
+#csv { font-family: system-ui, "Segoe UI", sans-serif; }
+#fbi-rule { margin-top: 28px; }
+#notices { color: var(--muted); font-size: 0.85rem; margin-top: 22px; }
+#notices p { margin: 4px 0; }
+#empty { max-width: 60ch; }
+
+@media (max-width: 900px) {
+  #page h1 { white-space: normal; }
+  #facts { grid-template-columns: 1fr 1fr; }
+  #facts .fact:nth-child(3) { border-left: 0; padding-left: 0; }
+  #compare-groups { grid-template-columns: 1fr; }
+  #compare-groups .vg { border-left: 0; border-top: 1px solid var(--line); padding: 10px 0; }
+  #years { font-size: 0.85rem; }
+}

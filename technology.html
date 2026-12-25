@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/husky-explorer-preview/icon.svg" type="image/svg+xml">
+<title>Technology · Husky Explorer</title>
+<link rel="stylesheet" href="/husky-explorer-preview/style.css">
+<link rel="stylesheet" href="/husky-explorer-preview/compare.css">
+<link rel="stylesheet" href="/husky-explorer-preview/technology.css">
+</head>
+<body class="compare">
+<a class="skip" href="#page">Skip to the main content</a>
+<header>
+  <a class="brand" href="/husky-explorer-preview/" aria-label="Husky Explorer home">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#c8102e"/><path d="M16 6.5 25.5 12 16 17.5 6.5 12z" fill="#fff"/><path d="m6.5 16.5 9.5 5.5 9.5-5.5" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" opacity=".8"/><path d="m6.5 21 9.5 5.5L25.5 21" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" opacity=".55"/></svg>
+    <b>Husky <span>Explorer</span></b>
+  </a>
+  <span class="here">Technology</span>
+  <button type="button" id="open-pages" class="pages-button" aria-haspopup="dialog">All pages <kbd aria-hidden="true">/</kbd></button>
+</header>
+<main id="page" tabindex="-1">
+  <h1 class="sr-only">Technology: Internet and broadband use</h1>
+  <section id="controls">
+    <h2>Internet and broadband use, 1997 to 2014</h2>
+    <p class="note">How many people had the Internet at home, by state, for about 330 of the largest counties and for the 50 largest metropolitan areas, and for the principal cities of those areas taken together. These are model-based estimates from Census Bureau surveys, not counts. A separate measure counts the broadband providers that serve each census tract, one state at a time, 2008 to 2018.</p>
+    <div class="row">
+      <label>Measure <select id="measure"></select></label>
+      <label id="state-pick" hidden>State <select id="state"></select></label>
+      <fieldset id="level"><legend>Show</legend>
+        <label><input type="radio" name="level" value="state" checked> States</label>
+        <label><input type="radio" name="level" value="county"> Counties</label>
+        <label><input type="radio" name="level" value="msa"> Metropolitan areas</label>
+        <label><input type="radio" name="level" value="pcity"> Principal cities</label>
+      </fieldset>
+      <label class="year"><span>Year</span> <output id="year-out" for="year">2014</output><input type="range" id="year" min="1997" max="2014" step="1" value="2014"></label>
+    </div>
+    <p id="measure-about" class="note"></p>
+    <p id="status" role="status"></p>
+  </section>
+  <section id="report">
+    <h2 id="title">Home Internet access, 2014</h2>
+    <div class="above">
+      <div id="figures">
+        <div id="readout" aria-live="polite"><b>Point at an area</b><span>or pick one from the map or the list.</span></div>
+        <div id="series"></div>
+      </div>
+      <div id="list-box">
+        <label class="find">Find <input type="search" id="find" placeholder="Name an area" autocomplete="off"></label>
+        <div id="list-scroll"><table id="list"><thead></thead><tbody></tbody></table></div>
+        <div class="buttons">
+          <button type="button" id="csv-view">Download this view (CSV)</button>
+          <button type="button" id="csv-all">Download every year and measure (CSV)</button>
+        </div>
+      </div>
+    </div>
+    <div id="map-box">
+      <div id="tech-map" role="img" aria-label="Map shaded by the chosen measure; the list above it has the same figures"></div>
+      <div id="legend"></div>
+    </div>
+    <div id="notices">
+      <p>This product uses Census Bureau data but is not endorsed or certified by the Census Bureau.</p>
+      <p id="credit">Data: Iowa-ASU Broadband Data Portal, from the University of Iowa and Arizona State University (Karen Mossberger and Caroline Tolbert; National Science Foundation award #1338471), released under CC0 on the <a href="https://doi.org/10.7910/DVN/UKXPZX">Harvard Dataverse</a>. The portal is hosted by the <a href="https://techdatasociety.asu.edu/broadband-data-portal/home">Center on Technology, Data and Society</a> at Arizona State University, which does not endorse Husky Explorer. The estimates come from the Census Bureau's Current Population Survey (1997 to 2012) and American Community Survey (2013, 2014); the years between survey years are filled in by straight-line interpolation. Counties covered are the largest ones, not all. Metropolitan areas are the Census Bureau’s 2013 definitions, drawn on its 2013 cartographic boundary file; their principal cities are the cities named in its February 2013 delineation (List 2), drawn on the 2024 place boundaries. Estimates, not counts.</p>
+      <p id="credit-providers" hidden>Data: Broadband Integrated Time Series (BITS) by Elizabeth Mack, Michigan State University, built from the FCC's Form 477 filings and released under CC0 on the <a href="https://doi.org/10.7910/DVN/W8LOPX" rel="noopener">Harvard Dataverse</a>. Each number is how many providers told the FCC they serve at least part of the 2010 census tract that year: who offers service, not who uses it. For 2008 to 2010 a tract redrawn between the 2000 and 2010 censuses has a weighted count with decimals, and from 2014 the counts are built from census blocks, so the series steps at 2014. Michigan State University and the FCC do not endorse Husky Explorer.</p>
+    </div>
+  </section>
+</main>
+<script type="module" src="/husky-explorer-preview/technology.js"></script>
+<script type="module" src="/husky-explorer-preview/chrome.js"></script>
+</body>
+</html>

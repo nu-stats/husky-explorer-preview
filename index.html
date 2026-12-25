@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/husky-explorer-preview/icon.svg" type="image/svg+xml">
+<title>Husky Explorer: what do you want to know?</title>
+<link rel="stylesheet" href="/husky-explorer-preview/start.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the main content</a>
+<svg id="dots" aria-hidden="true" focusable="false"></svg>
+<header>
+  <a class="brand" href="/husky-explorer-preview/" aria-label="Husky Explorer home"><i aria-hidden="true"></i>Husky Explorer</a>
+  <button type="button" id="open-pages" class="menu" aria-haspopup="dialog">All pages <kbd aria-hidden="true">/</kbd></button>
+</header>
+<main id="main">
+  <p class="eyebrow">Free census data, plainly</p>
+  <h1>What do you want to know?</h1>
+  <form id="ask" role="search">
+    <label for="q" class="sr">Ask for the data you want, in your own words</label>
+    <input id="q" name="q" type="text" autocomplete="off" placeholder="Violent crime in Cook County" enterkeyhint="go">
+    <button type="submit">Show me</button>
+  </form>
+  <p class="hint" id="hint">Press Enter. Nothing is drawn until you say yes.</p>
+  <ul class="chips" aria-label="Examples">
+    <li><button type="button" data-ask="Violent crime in Cook County">Violent crime in Cook County</button></li>
+    <li><button type="button" data-ask="Median household income by tract in Harris County">Income by tract</button></li>
+    <li><button type="button" data-ask="Population change since 2010">Growth since 2010</button></li>
+    <li><button type="button" data-ask="Life expectancy">Life expectancy</button></li>
+  </ul>
+  <div id="tools" aria-label="Everything you can do here"></div>
+  <p class="or">Prefer to see the list? <button type="button" class="link" id="open-pages-2">Every page</button>.</p>
+</main>
+<footer>
+  <p>This product uses the Census Bureau Data API but is not endorsed or certified by the Census Bureau.</p>
+  <a href="/husky-explorer-preview/sources.html">Data sources</a>
+</footer>
+<script type="module" src="/husky-explorer-preview/start.js"></script>
+</body>
+</html>

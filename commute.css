@@ -1,0 +1,29 @@
+/* Commuting: the facts, a shaded map of work counties and a ranked list. The shared look is in style.css and compare.css. */
+#facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 14px 0 10px; }
+#facts .fact { background: var(--panel); border-radius: 14px; padding: 14px 16px; }
+#facts .fact b { display: block; font-size: 1.9rem; letter-spacing: -0.03em; line-height: 1.1; color: var(--accent); }
+#facts .fact span { display: block; color: var(--muted); font-size: 0.95rem; margin-top: 4px; }
+#summary { color: var(--muted); margin: 0 0 18px; }
+.two { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+#flow-map svg { width: 100%; height: auto; display: block; background: var(--panel); border-radius: 12px; overflow: hidden; }
+#flow-map .county { fill: var(--card); stroke: var(--line); stroke-width: 0.8; }
+#flow-map .dest { stroke: var(--card); stroke-width: 1; }
+#flow-map .home { fill: var(--accent); fill-opacity: 0.9; stroke: var(--text); stroke-width: 1.4; }
+#flow-map .on { stroke: var(--text); stroke-width: 2.4; }
+#flow-map text { font: 600 20px system-ui, sans-serif; fill: var(--text); paint-order: stroke; stroke: var(--card); stroke-width: 5px; stroke-linejoin: round; pointer-events: none; }
+#flow-map text.home-name { fill: var(--card); stroke: var(--accent); }
+#destinations h3 { margin: 0 0 8px; font-size: 1.05rem; }
+#destinations ol { list-style: none; margin: 0; padding: 0; }
+#destinations li { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 0.8fr) 4.4em 3.4em 4em; gap: 10px; align-items: center; padding: 7px 0; border-top: 1px solid var(--line); }
+#destinations li:hover { background: var(--panel); }
+#destinations .dest { font-weight: 600; }
+#destinations .dest em { font-style: normal; font-weight: 500; color: var(--muted); margin-left: 8px; font-size: 0.85rem; }
+#destinations .bar { background: var(--panel); border-radius: 99px; height: 10px; overflow: hidden; display: block; }
+#destinations .bar i { display: block; height: 100%; background: var(--steel); border-radius: 99px; }
+#destinations li:first-child .bar i { background: var(--accent); }
+#destinations .jobs, #destinations .share, #destinations .miles { text-align: right; font-variant-numeric: tabular-nums; }
+#destinations .share, #destinations .miles { color: var(--muted); }
+#destinations li.head { border-top: 0; color: var(--muted); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; padding: 0 0 4px; }
+#destinations li.head:hover { background: none; }
+#destinations .note { margin-top: 10px; }
+@media (max-width: 1000px) { .two, #facts { grid-template-columns: 1fr; } }

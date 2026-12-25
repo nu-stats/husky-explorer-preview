@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/husky-explorer-preview/icon.svg" type="image/svg+xml">
+<title>Data sources · Husky Explorer</title>
+<link rel="stylesheet" href="/husky-explorer-preview/style.css">
+<link rel="stylesheet" href="/husky-explorer-preview/compare.css">
+</head>
+<body class="compare">
+<a class="skip" href="#page">Skip to the main content</a>
+<header>
+  <a class="brand" href="/husky-explorer-preview/" aria-label="Husky Explorer home">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#c8102e"/><path d="M16 6.5 25.5 12 16 17.5 6.5 12z" fill="#fff"/><path d="m6.5 16.5 9.5 5.5 9.5-5.5" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" opacity=".8"/><path d="m6.5 21 9.5 5.5L25.5 21" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" opacity=".55"/></svg>
+    <b>Husky <span>Explorer</span></b>
+  </a>
+  <span class="here">Data sources</span>
+  <button type="button" id="open-pages" class="pages-button" aria-haspopup="dialog">All pages <kbd aria-hidden="true">/</kbd></button>
+</header>
+<main id="page" tabindex="-1">
+  <h1 class="sr-only">Data sources</h1>
+  <section id="controls">
+    <h2>Find a source</h2>
+    <label>Search <input id="filter" type="search" autocomplete="off" placeholder="income, CDC, tracts, estimated…"></label>
+    <p id="count" class="note" role="status"></p>
+    <p><button id="csv" type="button">Download this list (CSV)</button></p>
+    <p class="note">Using crime data? Read <a href="#crime-notes">the cautions and the research behind them</a> first.</p>
+    <h2>Rules we follow</h2>
+    <dl id="rules"></dl>
+  </section>
+  <section id="report">
+    <h2>Where every number comes from</h2>
+    <p class="note">Generated from the list of measures the app can show, so it matches what you see. “Where it exists” is the kinds of area the measure is built for; “boundaries” says whose map the numbers sit on, because tracts were redrawn in 2020. A value marked ≈ is estimated here and is not a published figure.</p>
+    <div id="catalog"></div>
+    
+    
+    <h2>Campus crime reports (administrative records)</h2>
+    <p class="note">Counts of crimes reported to campus officials and police under the Clery Act, by school, kind of crime and place on campus. They are records that schools submit, not a sample and not a survey of people, and they are not comparable with police data.</p>
+    <div id="campus"><p class="note">No campus crime file yet.</p></div>
+    <section id="crime-notes">
+    <h2>Crime data notes: the cautions and the research</h2>
+    <h3>Read this before you use crime numbers</h3>
+    <ol id="warning"></ol>
+    <p>Husky Explorer shows crime numbers from the FBI’s Uniform Crime Reporting program because they are free, national and go down to the police department. They are also easy to misuse. This page says what they are, then points to the research that explains their limits and to work that has used them, from people other than the FBI.</p>
+    <h3>Known issues with the data in Husky Explorer</h3>
+    <p class="note">What we found while building these measures, so you know what a number can and cannot tell you. Dated 2 November 2026.</p>
+    <ol id="issues"></ol>
+    <h3>Research on the limits of these data</h3>
+    <ul id="limits"></ul>
+    <h3>Work that has used these data</h3>
+    <p class="note">Listing a study does not endorse it. Where others have examined a study’s data, that is said.</p>
+    <ul id="used"></ul>
+    <h3>Background from other sources</h3>
+    <ul id="background"></ul>
+    <h3>Where the numbers come from in Husky Explorer</h3>
+    <p>The <a href="/husky-explorer-preview/sources.html">Data sources</a> page lists every crime measure with its source, boundaries and credit, and links to independent descriptions of each. A teaching lesson on the strengths and limits of the Uniform Crime Reports, including how the FBI handles missing data, is in the repository’s <code>course/</code> folder.</p>
+    </section>
+    <h2>Related data held elsewhere</h2>
+    <p class="note">These datasets are linked, not copied: their terms forbid redistribution or say nothing. Each is described as its publisher describes it. They define things differently (what counts as a mass shooting, for one), so none is presented as the same measure as another.</p>
+    <div id="related"></div>
+    <div id="notices"><p>This product uses the Census Bureau Data API but is not endorsed or certified by the Census Bureau.</p></div>
+  </section>
+</main>
+<script type="module" src="/husky-explorer-preview/sources.js"></script>
+<script type="module" src="/husky-explorer-preview/chrome.js"></script>
+</body>
+</html>
