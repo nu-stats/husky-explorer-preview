@@ -42,6 +42,7 @@ export function setupAsk({ measures, built, loadCounties, apply }) {
     render(w, found.request, found.alternatives, found.ambiguous, '')
   })
 
+  let autoGo = false
   function render(w, request, alternatives, ambiguous, firstNote) {
     const sentence = make('p', { className: 'understood' })
     const notes = make('ul', { className: 'notes' })
@@ -162,6 +163,11 @@ export function setupAsk({ measures, built, loadCounties, apply }) {
     card.replaceChildren(make('h2', { textContent: 'Here is what I understood' }), sentence, notes, maybe, menus, make('div', { className: 'buttons' }, go, cancel))
     card.hidden = false
     refresh()
+    // A request that came from the start page and is fully understood is drawn at once; anything open still waits for the person.
+    if (autoGo) {
+      autoGo = false
+      if (!go.disabled && !ambiguous.length && !firstNote) go.click()
+    }
   }
 
   // The menus alone, with nothing filled in, for a person who would rather not type.
@@ -174,6 +180,7 @@ export function setupAsk({ measures, built, loadCounties, apply }) {
   const asked = new URLSearchParams(location.search).get('ask')
   if (asked) {
     input.value = asked
+    autoGo = true
     form.requestSubmit()
   }
 }

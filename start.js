@@ -17,6 +17,14 @@ $('ask').addEventListener('submit', (e) => {
   e.preventDefault()
   ask($('q').value)
 })
+// The hosted copy holds Census, crime and technology data only: its last example asks for one of those.
+if (SITE) {
+  const last = [...document.querySelectorAll('[data-ask]')].at(-1)
+  if (last) {
+    last.dataset.ask = 'Poverty in Cook County, Illinois'
+    last.textContent = 'Poverty rate'
+  }
+}
 for (const b of document.querySelectorAll('[data-ask]')) b.addEventListener('click', () => ask(b.dataset.ask))
 
 // The list of every page (pages-menu.js): the button, the link in the text, and the "/" key.
