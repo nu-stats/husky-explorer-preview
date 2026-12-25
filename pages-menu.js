@@ -22,7 +22,7 @@ const ALL_PAGES = [
   ['/husky-explorer-preview/campus.html', 'Campus crime', 'Colleges and universities'],
   ['/husky-explorer-preview/sources.html', 'Data sources', 'Credits and the Census notice'],
 ]
-export const PAGES = SITE ? ALL_PAGES.filter(([href]) => href === '/' || SITE.pages.includes(href.slice(1))) : ALL_PAGES
+export const PAGES = SITE ? ALL_PAGES.filter(([href]) => href.endsWith('/') || SITE.pages.includes(href.slice(href.lastIndexOf('/') + 1))) : ALL_PAGES
 
 // A page the home page manages (lib/home-tools.js) is listed only when its data is built here, the same rule the home page uses.
 const hidden = new Set()
@@ -32,7 +32,7 @@ const check = () =>
     try {
       const index = await loadIndex()
       const datasets = new Set(Object.values(index).flatMap((s) => s.datasets ?? []))
-      const has = (u) => fetch(u, { method: 'HEAD' }).then((r) => r.ok, () => false)
+      const has = async (u) => (await fetch(u, { method: 'HEAD' }).then((r) => r.ok, () => false)) || (!!SITE?.gzip && (await fetch(`${u}.gz`, { method: 'HEAD' }).then((r) => r.ok, () => false)))
       const ready = new Set((await availableGroups(SITE, datasets, has)).flatMap((g) => g.tools.map((t) => t.href)))
       for (const t of GROUPS.flatMap((g) => g.tools)) if (!ready.has(t.href)) hidden.add(t.href)
     } catch {

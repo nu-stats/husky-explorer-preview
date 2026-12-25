@@ -599,10 +599,8 @@ async function start() {
   setBasemap(saved !== 'off')
   el('basemap').addEventListener('change', () => setBasemap(el('basemap').checked))
   builtStates = await loadIndex()
-  // A site profile (a hosted copy with only some of the data) has no Explore box: its examples name measures the copy may not hold.
-  if (SITE) el('ask').remove()
-  // (A hosted copy never loads the Explore box or its code.)
-  else (await import('./ask-ui.js')).setupAsk({ measures: MEASURES, built: builtStates, loadCounties: countiesOf, apply: applyRequest })
+  // The request box works on a hosted copy too: it matches words against the measures built there, and says so when it finds none.
+  ;(await import('./ask-ui.js')).setupAsk({ measures: MEASURES, built: builtStates, loadCounties: countiesOf, apply: applyRequest })
   // The example buttons put their words in the box and ask; the person still confirms before anything is drawn.
   for (const chip of document.querySelectorAll('.chip')) {
     chip.addEventListener('click', () => {

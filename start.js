@@ -13,12 +13,6 @@ function ask(text) {
   const t = text.trim()
   if (t) location.href = `/husky-explorer-preview/map.html?ask=${encodeURIComponent(t)}`
 }
-// A hosted copy has no request box on its map (ask-ui.js is left out), so the start page offers the list of pages instead.
-if (SITE) {
-  for (const id of ['ask', 'hint']) $(id).hidden = true
-  document.querySelector('.chips').hidden = true
-  document.querySelector('h1').textContent = 'Where would you like to start?'
-}
 $('ask').addEventListener('submit', (e) => {
   e.preventDefault()
   ask($('q').value)
@@ -30,7 +24,9 @@ setupPagesMenu([$('open-pages'), $('open-pages-2')])
 
 // The tools: three large choices, then a quiet list. Each shows only when its page is in this copy and its data is built.
 const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;')
-const exists = (url) => fetch(url, { method: 'HEAD' }).then((r) => r.ok, () => false)
+const head = (url) => fetch(url, { method: 'HEAD' }).then((r) => r.ok, () => false)
+// A hosted copy keeps the large data files gzipped (X.json.gz), so a file counts when either form is there.
+const exists = async (url) => (await head(url)) || (!!SITE?.gzip && (await head(`${url}.gz`)))
 const icon = (t) => `<span class="ico" style="color:${TONES[t.id][0]}">${ICONS[t.id]}</span>`
 const big = (t) => `<a class="big" href="${t.href}">${icon(t)}<b>${esc(t.name)}</b><span class="about">${esc(t.about)}</span></a>`
 const row = (t) => `<a class="row${t.warn ? ' warn' : ''}" href="${t.href}">${icon(t)}<span class="name">${esc(t.name)}</span><span class="about">${esc(t.about)}</span><span class="go" aria-hidden="true">→</span></a>`
