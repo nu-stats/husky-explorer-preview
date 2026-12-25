@@ -108,6 +108,13 @@ const map = new ol.Map({
 // The cards float over the left of the map on a wide screen, so keep the place out from under them.
 const fitPadding = (p) => [p, window.innerWidth > 900 ? p + 360 : p, p, window.innerWidth > 900 ? p + 370 : p] // the sheet of controls on the left and the inspector on the right float over the map
 
+// Alaska's Aleutian islands cross the 180th meridian, so its true extent spans the globe and a fit zooms right out.
+// Fit the part east of the line instead (the far islands are a pan away).
+const ALASKA_BOX = ol.proj.transformExtent([-170, 51, -129, 72], 'EPSG:4326', 'EPSG:3857')
+function focusExtent(extent) {
+  return extent[2] - extent[0] > 8e6 ? (ol.extent.getIntersection(extent, ALASKA_BOX) ?? ALASKA_BOX) : extent
+}
+
 function activeLevel() {
   if (choice.state === ALL_STATES) return 'state'
   if (choice.level !== 'auto') return choice.level
@@ -367,7 +374,7 @@ async function showState(state) {
     map.getView().fit(ol.proj.transformExtent([-125, 24, -66, 50], 'EPSG:4326', 'EPSG:3857'), { padding: fitPadding(20), maxZoom: 10, duration: 0 })
   } else {
     await ensureLevel('county')
-    const extent = levels.county.source.getExtent()
+    const extent = focusExtent(levels.county.source.getExtent())
     map.getView().fit(extent, { padding: fitPadding(20), maxZoom: 10, duration: 0 })
   }
   await recolor()
@@ -518,7 +525,7 @@ async function applyRequest(r) {
   lastLevel = activeLevel()
   await showState(r.state)
   const county = r.counties[0] && levels.county.source.getFeatureById(r.counties[0])
-  if (county) map.getView().fit(county.getGeometry().getExtent(), { padding: fitPadding(30), maxZoom: 12, duration: 300 })
+  if (county) map.getView().fit(focusExtent(county.getGeometry().getExtent()), { padding: fitPadding(30), maxZoom: 12, duration: 300 })
 }
 
 // What a tour stop remembers about the map now, and the way back to it.
