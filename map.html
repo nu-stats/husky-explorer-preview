@@ -64,7 +64,7 @@
               <option value="place">Cities and places</option>
               <option value="zcta">ZIP code areas</option>
               <option value="tract">Tracts</option>
-              
+              <option value="blockgroup" data-needs="level:blockgroup">Block groups</option>
             </select>
           </label>
         </div>
@@ -168,7 +168,7 @@
         <ol class="note">
           <li><strong>What is each row?</strong> A county, a town, a ZIP code area, a tract? Pick from the level card below.</li>
           <li><strong>What identifies it?</strong> A census ID, the ID in parts (state, county, tract), a ZIP code, or a name.</li>
-          <li><strong>Whose boundaries?</strong> Tracts were redrawn in 2020; a file from before has some that no longer exist.</li>
+          <li><strong>Whose boundaries?</strong> Tracts<span data-needs="level:blockgroup"> and block groups</span> were redrawn in 2020; a file from before has some that no longer exist.</li>
           <li><strong>Which state?</strong> Names and ZIP codes are matched in the state chosen on the map: the same name exists in many states.</li>
         </ol>
       </details>
