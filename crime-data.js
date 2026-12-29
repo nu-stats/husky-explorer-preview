@@ -212,7 +212,7 @@ function show(id) {
   el('mark-notes').replaceChildren(...marks.map((t) => Object.assign(document.createElement('p'), { innerHTML: raise(t) })))
   el('year-note').textContent =
     'Each year is the sum of what the agencies sent the FBI’s Return A summary reports' + (isCity() ? ', or the FBI’s own published city table where the summary reports give no rate (the city table counts rape by the revised definition, which counts more offenses, so its violent crime runs a few percent higher)' : '') + '. From 2021 many agencies moved to the incident-based system and send no summary report, so a fall across 2020 to 2022 may be a change in who reported, not in crime. Lighter rows rest on under 90 percent of residents.'
-  const fillRows = fillSeries(sf?.file.rows[id]?.v ?? null)
+  const fillRows = fillSeries(sf?.file.rows[id]?.v ?? null, level())
   el('filled').hidden = fillRows.length === 0
   el('fill-years').querySelector('tbody').innerHTML = fillRows
     .map((r) => `<tr><td>${r.year}</td><td class="n">${whole(r.pop)}</td><td class="n">${whole(r.vc)}</td><td class="n">${dec(r.vr)}</td><td class="n">${whole(r.pc)}</td><td class="n">${dec(r.pr)}</td><td class="n">${whole(r.mc)}</td><td class="n">${r.coverage === null ? '–' : `${dec(r.coverage)}%`}</td><td class="src">${esc(`${whole(r.filled)} ${r.filled === 1 ? 'agency' : 'agencies'}: ${signed(r.addedV)} violent, ${signed(r.addedP)} property`)}</td></tr>`)
