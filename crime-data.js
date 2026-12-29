@@ -19,7 +19,7 @@ const UCR = 'crime-ucr'
 const EST = 'crime-fbi-est'
 const FLAGS = 'crime-ucr-flags'
 const FILL = 'crime-state-fill'
-const FILL_STATES = ['36', '06', '34'] // New York, California and New Jersey
+const FILL_STATES = ['36', '06', '34', '12'] // New York, California, New Jersey and Florida
 
 let built = {}
 let ku = null // the Return A sums (crime-ucr) at this level
