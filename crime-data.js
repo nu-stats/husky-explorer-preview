@@ -19,7 +19,7 @@ const UCR = 'crime-ucr'
 const EST = 'crime-fbi-est'
 const FLAGS = 'crime-ucr-flags'
 const FILL = 'crime-state-fill'
-const FILL_STATES = ['36', '06'] // New York and California
+const FILL_STATES = ['36', '06', '34'] // New York, California and New Jersey
 
 let built = {}
 let ku = null // the Return A sums (crime-ucr) at this level
@@ -75,8 +75,8 @@ async function loadAreas() {
   else fl = await tryTable(FLAGS, 'UF', level(), state)
   if (level() === 'us') es = await tryTable(EST, 'FE', 'us', US, false)
   else if (level() === 'state') es = await tryTable(EST, 'FE', 'state', ALL_STATES, false)
-  // Built only for the nation, New York and California and their areas (so the all-states loader, which asks the first states alphabetically,
-  // would find none): the two states are read directly, and a missing file just means no filled years to show.
+  // Built only for the nation, New York, California, New Jersey and their areas (so the all-states loader, which asks the first states alphabetically,
+  // would find none): those states are read directly, and a missing file just means no filled years to show.
   if (level() === 'us') sf = await tryTable(FILL, 'SF', 'us', US, false)
   else if (level() === 'state') {
     const files = (await Promise.all(FILL_STATES.map((s) => tryTable(FILL, 'SF', 'state', s, false)))).filter(Boolean)
