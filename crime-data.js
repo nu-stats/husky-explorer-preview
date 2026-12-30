@@ -31,6 +31,7 @@ let sf = null // the sums with New York's and California's own counts filled in 
 let nr = null
 let pe = null
 let nat = [] // the FBI's national estimate by year (crime-fbi-est), for each area's contribution to the nation and the comparison
+let howText // the report's note as written in the page
 let natValues = null // the same estimate as built, with every offense, for the report
 let report = null // what the report at the top draws: the figures, the area's name, and the offense and year the graph shows
 let stEst = [] // the FBI's estimate for the selected state, for the comparison
@@ -138,7 +139,7 @@ function show(id) {
 
   // The report by offense.
   const sums = ku?.file.rows[id]?.v ?? null
-  report = { ...reportModel(rows, sums, natValues, lv), short, lv, offense: 'violent', year: null, city: rows.some((r) => r.source === SOURCE_FBI), filled: fillSeries(sf?.file.rows[id]?.v ?? null, lv).length > 0 }
+  report = { ...reportModel(rows, sums, natValues, lv, lv === 'state' ? (es?.file.rows[id]?.v ?? null) : null), estimated: lv === 'us' || (lv === 'state' && Boolean(es?.file.rows[id])), short, lv, offense: 'total', year: null, city: rows.some((r) => r.source === SOURCE_FBI), filled: fillSeries(sf?.file.rows[id]?.v ?? null, lv).length > 0 }
   report.year = report.recent
   renderReport()
 
@@ -233,6 +234,8 @@ function renderReport() {
   el('rates').querySelector('.rates-scroll').hidden = recent === null
   el('graph').hidden = recent === null
   el('rates-how').hidden = recent === null
+  howText ??= el('rates-how').textContent
+  el('rates-how').textContent = report.estimated ? `${howText} These are the FBI’s estimates, which also cover agencies that did not report.` : howText
   el('all-years').hidden = recent === null
   const at = (year) => years.find((y) => y.year === year)
   const now = recent === null ? null : at(recent)
@@ -254,8 +257,8 @@ function renderReport() {
   notes.push('The FBI widened its definition of rape in 2013. Rape, and violent crime, which includes it, are not directly comparable across that change.' + (nation ? '' : ' The U.S. estimate changes over in 2017.'))
   if (report.city) notes.push('Some years come from the FBI’s city table, which gives no separate figures for rape, robbery or aggravated assault.')
   if (years.some((y) => y.flag)) notes.push('* Property crime looks incomplete that year: see the note below.')
-  if (report.filled) notes.push('These are the FBI’s counts. Counts with the state’s own files filled in are listed further down.')
-  notes.push(nation ? 'These are the FBI’s estimates of all crime reported to the police.' : `${short}’s figures are what its agencies reported; the U.S. figures are the FBI’s estimates.`)
+  if (report.filled && !report.estimated) notes.push('These are the FBI’s counts. Counts with the state’s own files filled in are listed further down.')
+  notes.push(nation ? 'These are the FBI’s estimates of all crime reported to the police.' : report.estimated ? `The figures for ${short} and the United States are the FBI’s estimates.` : `${short}’s figures are what its agencies reported; the U.S. figures are the FBI’s estimates.`)
   el('rates-notes').replaceChildren(...notes.map((t) => Object.assign(document.createElement('p'), { textContent: t })))
 
   el('key-place').textContent = short
