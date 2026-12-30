@@ -45,7 +45,20 @@
   <section id="report">
     <div id="empty"><p>Choose a kind of area (the nation, a state, a county, or a city or town), then a state and a name. You get the crimes reported each year back to 1985, with the share of residents the reporting agencies serve, and for a city or town its months of incident reports and its police staffing. Each year says which source it comes from.</p><p><button type="button" id="open-picker" class="primary">Pick an area</button></p></div>
     <div id="card" hidden>
-      <figure id="trend"><figcaption id="trend-cap">Crimes reported per 100,000 residents, <span id="trend-years"></span>.</figcaption><div id="trend-svg"></div><p id="trend-gaps" class="note" hidden></p></figure>
+      <section id="rates" aria-labelledby="rates-title">
+        <h2 id="rates-title"></h2>
+        <p class="note" id="rates-how">Each strip runs from 1985 to 2025; a deeper color is a higher figure for that offense, and a thin line marks a year with none. Point at, tap or tab to a row for its graph.</p>
+        <div class="rates-scroll"><table id="rates-table"><thead></thead><tbody></tbody></table></div>
+        <div id="graph">
+          <p id="graph-title"></p>
+          <p id="graph-key"><span class="k-place" id="key-place"></span><span class="k-us" id="key-us">United States</span></p>
+          <div id="graph-svg" tabindex="0" aria-label="Graph: left and right arrows change the year"></div>
+          <p id="graph-readout" role="status"></p>
+        </div>
+        <div id="rates-notes" class="note"></div>
+        <button type="button" id="all-years" aria-expanded="false" aria-controls="all-years-box">List every year</button>
+        <div id="all-years-box" class="rates-scroll" hidden><table id="all-years-table"><thead></thead><tbody></tbody></table></div>
+      </section>
       <p id="answer"></p>
       <div id="facts"></div>
       <p id="warning" class="warning" hidden></p>
@@ -76,7 +89,7 @@
       <p><button id="csv" type="button">Download the numbers (CSV), with the counts</button></p>
     </div>
     <p class="note" id="fbi-rule"><b>We follow the FBI’s twelve-month rule.</b> As in the FBI’s city table (Table 8 of <i>Crime in the United States</i>), a city or town shows crime counts only for a year its police department reported all twelve months; other years show a dash. A department that sent the whole year in one return, as Florida’s did from 2017 to 2020, has reported the year. A county, a state and the nation add up what their agencies reported, part years included and not scaled up, so read the full year reported column beside them.</p>
-    <div id="notices"><p>This product uses the Census Bureau Data API but is not endorsed or certified by the Census Bureau.</p><p id="credit"></p></div>
+    <div id="notices"><p>This product uses the Census Bureau Data API but is not endorsed or certified by the Census Bureau.</p><p>Crime figures: FBI Uniform Crime Reporting Program, added up by Husky Explorer. <a href="/husky-explorer-preview/sources.html#crime-counts">How they are counted</a>.</p></div>
   </section>
 </main>
 <script type="module" src="/husky-explorer-preview/crime-data.js"></script>

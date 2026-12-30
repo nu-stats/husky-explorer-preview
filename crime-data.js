@@ -1,10 +1,11 @@
-// Crime data: how crime is trending in the nation, a state, a county, or a city or town: a line chart, the latest year, and one year per row back to 1985, from the FBI's Return A
+// Crime data: how crime is trending in the nation, a state, a county, or a city or town: a report by offense (a color strip across the years and a graph
+// against the nation), the latest year, and one year per row back to 1985, from the FBI's Return A
 // summary reports added up by the build (1985 to 2025), with the FBI's published city table standing in for a city or town in a year the summary reports
 // give no rate for. For a city or town it also shows how much it reported to the incident-based system and its police staffing. The cautions and the
 // research are on Data sources.
 import { esc } from './lib/chart.js'
-import { trendChart } from './lib/crime-chart.js'
-import { applyContribution, applyFlags, contributionText, estimateSeries, fillSeries, flagNotes, flagText, latestRow, seriesCsv, seriesFor, shortName, SOURCE_FBI, sourceNote, totalRate, warning } from './lib/crime-series.js'
+import { changeText, lineGraph, rateText, strip, yearAt, yearsText } from './lib/crime-chart.js'
+import { applyContribution, applyFlags, contributionText, estimateSeries, fillSeries, flagNotes, flagText, latestRow, OFFENSES, reportModel, seriesCsv, seriesFor, shortName, SOURCE_FBI, sourceNote, totalRate, warning } from './lib/crime-series.js'
 import { loadIndex, loadTable } from './lib/data.js'
 import { defaultState, watchState } from './lib/default-state.js'
 import { ALL_STATES, US, US_NAME } from './lib/national.js'
@@ -27,10 +28,11 @@ let cr = null // the FBI city table (cius-2025), cities and towns only
 let es = null // the FBI's own estimates (crime-fbi-est), nation and states only
 let fl = null // property crime that looks incomplete (crime-ucr-flags), by area
 let sf = null // the sums with New York's and California's own counts filled in (crime-state-fill): the nation, those two states and their counties, cities and towns
-let notices = [] // the sources' credit lines (a table of all states has no file notice of its own, so the nation's file gives it)
 let nr = null
 let pe = null
 let nat = [] // the FBI's national estimate by year (crime-fbi-est), for each area's contribution to the nation and the comparison
+let natValues = null // the same estimate as built, with every offense, for the report
+let report = null // what the report at the top draws: the figures, the area's name, and the offense and year the graph shows
 let stEst = [] // the FBI's estimate for the selected state, for the comparison
 let showAll = false
 let current = null
@@ -64,8 +66,8 @@ async function loadAreas() {
   el('empty').hidden = false
   ku = cr = nr = pe = es = fl = sf = null
   nat = []
+  natValues = null
   stEst = []
-  notices = []
   el('pick').textContent = 'Pick a place'
   if (level() === 'us') ku = await tryTable(UCR, 'UC', 'us', US, false)
   else if (level() === 'state') ku = await tryTable(UCR, 'UC', 'state', ALL_STATES, false)
@@ -84,17 +86,13 @@ async function loadAreas() {
   } else if (FILL_STATES.includes(state)) sf = await tryTable(FILL, 'SF', level(), state)
   // The nation's estimate (every area's contribution is a share of it), and the state's, for the comparison.
   const natTab = await tryTable(EST, 'FE', 'us', US, false)
-  nat = estimateSeries(natTab?.file.rows[US]?.v ?? Object.values(natTab?.file.rows ?? {})[0]?.v ?? null)
+  natValues = natTab?.file.rows[US]?.v ?? Object.values(natTab?.file.rows ?? {})[0]?.v ?? null
+  nat = estimateSeries(natValues)
   if (level() !== 'us' && level() !== 'state') {
     const stTab = await tryTable(EST, 'FE', 'state', state, false)
     stEst = estimateSeries(stTab?.file.rows[state]?.v ?? Object.values(stTab?.file.rows ?? {})[0]?.v ?? null)
   }
   if (isCity()) [cr, nr, pe] = await Promise.all([tryTable('cius-2025', 'CR', level(), state), tryTable('nibrs-reporting', 'NR', level(), state), tryTable('police-employees', 'PE', level(), state)])
-  const wholeAreas = level() === 'us' || level() === 'state'
-  if (wholeAreas) {
-    const [a, b] = await Promise.all([tryTable(UCR, 'UC', 'us', US, false), tryTable(EST, 'FE', 'us', US, false)])
-    notices = [ku && a?.file.meta?.notice, es && b?.file.meta?.notice, sf?.file.meta?.notice]
-  } else notices = [ku?.file.meta?.notice, cr?.file.meta?.notice, sf?.file.meta?.notice]
   if (!ku && !cr && !es) {
     el('status').textContent = 'No crime data is built for this kind of area here. Try another kind of area or state.'
     return
@@ -137,15 +135,12 @@ function show(id) {
   const last = latestRow(rows)
   const who = lv === 'us' || lv === 'state' || lv === 'county' ? 'the agencies' : 'the department'
   const star = last?.flag ? '<sup>*</sup>' : ''
-  const rated = rows.filter((r) => totalRate(r) !== null)
 
-  // The line chart.
-  const chart = trendChart(rows)
-  el('trend').hidden = !chart.svg
-  el('trend-svg').innerHTML = chart.svg
-  el('trend-years').textContent = rated.length ? `${rated[rated.length - 1].year} to ${rated[0].year}` : ''
-  el('trend-gaps').hidden = !chart.gaps
-  el('trend-gaps').innerHTML = chart.gaps
+  // The report by offense.
+  const sums = ku?.file.rows[id]?.v ?? null
+  report = { ...reportModel(rows, sums, natValues, lv), short, lv, offense: 'violent', year: null, city: rows.some((r) => r.source === SOURCE_FBI), filled: fillSeries(sf?.file.rows[id]?.v ?? null, lv).length > 0 }
+  report.year = report.recent
+  renderReport()
 
   // The answer and the four figures.
   const doer = lv === 'place' || lv === 'cousub' ? `the ${esc(short)} police department` : `the agencies in ${wholeNation ? 'the United States' : esc(short)}`
@@ -222,7 +217,6 @@ function show(id) {
     .map((r) => `<tr><td>${r.year}</td><td class="n">${whole(r.pop)}</td><td class="n">${whole(r.vc)}</td><td class="n">${dec(r.vr)}</td><td class="n">${whole(r.pc)}</td><td class="n">${dec(r.pr)}</td><td class="n">${whole(r.mc)}</td><td class="src">${esc(r.basis)}</td></tr>`)
     .join('')
   el('est-note').textContent = 'Violent crime counts rape by the definition in use until 2013 through 2016 and by the revised definition, which counts more offenses, from 2017, so the estimate steps up in 2017 without more crime. The file has no national line for 2017 to 2020; those years are the state estimates added up.'
-  el('credit').textContent = notices.filter(Boolean).join(' ')
   current = { name, rows: rows.concat(fillRows, estRows), all: rows, lv }
   const url = new URL(location.href)
   url.searchParams.set('g', id)
@@ -230,6 +224,115 @@ function show(id) {
   url.searchParams.set('l', lv)
   history.replaceState(null, '', url)
 }
+
+/** The report: a row for each offense (its strip, the two newest years, the change and the nation), then the graph of the chosen one. */
+function renderReport() {
+  const { years, recent, previous, short, lv, missing } = report
+  const nation = lv === 'us'
+  el('rates-title').textContent = `${short}, per 100,000 people`
+  el('rates').querySelector('.rates-scroll').hidden = recent === null
+  el('graph').hidden = recent === null
+  el('rates-how').hidden = recent === null
+  el('all-years').hidden = recent === null
+  const at = (year) => years.find((y) => y.year === year)
+  const now = recent === null ? null : at(recent)
+  const before = previous === null ? null : at(previous)
+  const value = (y, key) => (y?.place[key] === null || y?.place[key] === undefined ? '–' : `${rateText(y.place[key])}${key === 'property' && y.flag ? '<sup>*</sup>' : ''}`)
+  const dash = (v) => (v === null || v === undefined ? '–' : rateText(v))
+  el('rates-table').querySelector('thead').innerHTML = `<tr><th scope="col">Offense</th><th scope="col" class="span"><span>${years[years.length - 1].year}</span><span>${years[0].year}</span></th><th scope="col" class="n now">${recent ?? ''}</th><th scope="col" class="n">${previous ?? ''}</th><th scope="col" class="n">Change</th>${nation ? '' : `<th scope="col" class="n">U.S. ${recent ?? ''}</th>`}</tr>`
+  el('rates-table').querySelector('tbody').innerHTML = OFFENSES.map(([key, name]) => {
+    const values = years.map((y) => y.place[key]).reverse()
+    const known = years.filter((y) => y.place[key] !== null)
+    const high = known.reduce((a, b) => (b.place[key] > a.place[key] ? b : a), known[0])
+    const label = high ? `${name} by year; highest ${rateText(high.place[key])} in ${high.year}` : `${name}: no figure for any year`
+    return `<tr data-offense="${key}"><th scope="row"><button type="button" aria-pressed="false" aria-controls="graph">${name}</button></th><td class="span">${strip(values, label)}</td><td class="n now">${value(now, key)}</td><td class="n">${value(before, key)}</td><td class="n">${changeText(now?.place[key], before?.place[key])}</td>${nation ? '' : `<td class="n nation">${dash(now?.us[key])}</td>`}</tr>`
+  }).join('')
+
+  const notes = []
+  if (recent === null) notes.push(`${short} has no figure for any year from ${years[years.length - 1].year} to ${years[0].year}: not enough was reported.`)
+  else if (missing.length) notes.push(`No figure for ${short} in ${yearsText(missing)}. A dotted line on the graph joins the years on either side; it is not a figure for the years between.`)
+  notes.push('The FBI widened its definition of rape in 2013. Rape, and violent crime, which includes it, are not directly comparable across that change.' + (nation ? '' : ' The U.S. estimate changes over in 2017.'))
+  if (report.city) notes.push('Some years come from the FBI’s city table, which gives no separate figures for rape, robbery or aggravated assault.')
+  if (years.some((y) => y.flag)) notes.push('* Property crime looks incomplete that year: see the note below.')
+  if (report.filled) notes.push('These are the FBI’s counts. Counts with the state’s own files filled in are listed further down.')
+  notes.push(nation ? 'These are the FBI’s estimates of all crime reported to the police.' : `${short}’s figures are what its agencies reported; the U.S. figures are the FBI’s estimates.`)
+  el('rates-notes').replaceChildren(...notes.map((t) => Object.assign(document.createElement('p'), { textContent: t })))
+
+  el('key-place').textContent = short
+  el('key-us').hidden = nation
+  el('all-years-table').querySelector('thead').innerHTML = `<tr><th scope="col">Year</th>${OFFENSES.map(([, name]) => `<th scope="col" class="n">${name}</th>`).join('')}</tr>`
+  el('all-years-table').querySelector('tbody').innerHTML = years
+    .map((y) => `<tr><th scope="row">${y.year}</th>${Object.values(y.place).every((v) => v === null) ? `<td class="n none" colspan="${OFFENSES.length}">No figure</td>` : OFFENSES.map(([key]) => `<td class="n">${value(y, key)}</td>`).join('')}</tr>`)
+    .join('')
+  showAllYears(false)
+  renderGraph()
+}
+
+/** The graph and its readout for the chosen offense and year. */
+function renderGraph() {
+  const { years, offense, year, short, lv } = report
+  if (year === null) return
+  const name = OFFENSES.find(([key]) => key === offense)[1]
+  const points = years.map((y) => ({ year: y.year, place: y.place[offense], us: y.us ? y.us[offense] : null }))
+  const here = points.find((p) => p.year === year)
+  el('graph-title').textContent = `${name}, per 100,000 people`
+  el('graph-svg').innerHTML = lineGraph(points, year, esc(`Line graph of ${name.toLowerCase()} in ${short}${lv === 'us' ? '' : ' and the United States'}, ${points[points.length - 1].year} to ${points[0].year}`))
+  el('graph-readout').textContent = `${year}: ${short} ${rateText(here.place)}${lv === 'us' ? '' : `, United States ${rateText(here.us)}`}`
+  for (const tr of el('rates-table').querySelectorAll('tbody tr')) {
+    const on = tr.dataset.offense === offense
+    tr.classList.toggle('on', on)
+    tr.querySelector('button').setAttribute('aria-pressed', String(on))
+  }
+}
+
+/** Moves the graph to an offense and, if given, a year; drawn again only when something changes. */
+function choose(offense, year = report?.year) {
+  if (!report || (offense === report.offense && year === report.year)) return
+  report.offense = offense
+  report.year = year
+  renderGraph()
+}
+
+function showAllYears(open) {
+  el('all-years-box').hidden = !open
+  el('all-years').setAttribute('aria-expanded', String(open))
+  el('all-years').textContent = open ? 'Hide the list of years' : 'List every year'
+}
+
+const across = (e, node) => {
+  const box = node.getBoundingClientRect()
+  return (e.clientX - box.left) / box.width
+}
+
+/** Pointing at a row (its strip also picks the year), focusing it or tapping it draws its graph; left and right arrows walk the years. */
+function wireReport() {
+  const body = el('rates-table').querySelector('tbody')
+  const point = (e) => {
+    const tr = e.target.closest('tr')
+    if (!tr) return
+    const svg = e.target.closest('svg.strip')
+    const { years } = report
+    const i = svg ? Math.min(years.length - 1, Math.max(0, Math.floor(across(e, svg) * years.length))) : null
+    choose(tr.dataset.offense, i === null ? report.year : years[years.length - 1 - i].year)
+  }
+  body.addEventListener('pointermove', point)
+  body.addEventListener('click', point)
+  body.addEventListener('focusin', (e) => choose(e.target.closest('tr').dataset.offense))
+  el('rates').addEventListener('keydown', (e) => {
+    const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key]
+    if (!step || !report || report.year === null || !e.target.closest('#rates-table button, #graph-svg')) return
+    e.preventDefault()
+    choose(report.offense, Math.min(report.years[0].year, Math.max(report.years[report.years.length - 1].year, report.year + step)))
+  })
+  const onGraph = (e) => {
+    const svg = el('graph-svg').querySelector('svg')
+    if (svg) choose(report.offense, yearAt(across(e, svg), report.years[report.years.length - 1].year, report.years[0].year))
+  }
+  el('graph-svg').addEventListener('pointermove', onGraph)
+  el('graph-svg').addEventListener('click', onGraph)
+  el('all-years').addEventListener('click', () => showAllYears(el('all-years-box').hidden))
+}
+wireReport()
 
 /** The year-by-year table: the three rates, the area's contribution to the nation (not for the nation itself), and the full-year reporting. */
 function renderYears(rows, lv) {
